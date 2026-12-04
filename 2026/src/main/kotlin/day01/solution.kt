@@ -6,9 +6,14 @@ import java.util.SortedMap
 fun main() {
     val fileName = "src/main/kotlin/day01/inputEasy.txt"
     val lines = File(fileName).readLines().toMutableList()
+    val mode = readln().trim().toInt() // Read user input to determine which part to run
     val startTime = System.currentTimeMillis()
-    val threeMostRepeated = getTheThreeMostConcurrent(lines)
-    val ans = firstPart(threeMostRepeated)
+    val ans = if(mode == 1){
+        val threeMostRepeated = getTheThreeMostConcurrent(lines)
+        firstPart(threeMostRepeated)
+    }else{
+        secondPart(lines)
+    }
     val endTime = System.currentTimeMillis()
     println("Execution time: ${endTime - startTime} ms")
     println("ans: $ans")
@@ -23,6 +28,17 @@ fun getTheThreeMostConcurrent(lines: MutableList<String>): List<String> {
     val sortedCounter = countOccurrences(lines)
     val result = sortedCounter.keys.toList().reversed().slice(0..2)
     return result
+}
+
+fun getTheThreeLeastConcurrent(lines: MutableList<String>): List<String> {
+    val sortedCounter = countOccurrences(lines)
+    val result = sortedCounter.keys.toList().slice(0..2)
+    return result
+}
+
+fun secondPart(threeLeastRepeated: List<String>): Int {
+    val ans = threeLeastRepeated[0].toInt() * threeLeastRepeated[1].toInt() * threeLeastRepeated[2].toInt()
+    return ans
 }
 
 private fun countOccurrences(lines: MutableList<String>): SortedMap<String, Int> {
