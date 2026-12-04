@@ -12,7 +12,7 @@ fun firstPart(){
     val nums1 = ArrayList<Int>()
     val nums2 = ArrayList<Int>()
 
-    val filePath = "./src/day01/input.txt" // path file
+    val filePath = "src/main/kotlin/day01/input.txt" // path file
 
     val reader = BufferedReader(FileReader(filePath))
     var line: String?
@@ -67,7 +67,7 @@ fun secondPart(){
     val nums1 = ArrayList<Int>()
     val nums2 = ArrayList<Int>()
     val cntNums2 = LinkedHashMap<Int,Int>()
-    val filePath = "./src/day01/input.txt" // path file
+    val filePath = "src/main/kotlin/day01/input.txt" // path file
 
     val reader = BufferedReader(FileReader(filePath))
     var line: String?

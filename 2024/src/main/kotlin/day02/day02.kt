@@ -77,7 +77,7 @@ fun secondPart(lines: List<String>){
     println(safeTotal)
 }
 fun main() {
-    val fileName = "./src/day02/input.txt"
+    val fileName = "src/main/kotlin/day02/input.txt"
     val lines = File(fileName).readLines()
     val mode = readln().trim().toInt()
     if(mode == 1){

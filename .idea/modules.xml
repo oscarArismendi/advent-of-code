@@ -3,7 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/advent-of-code.iml" filepath="$PROJECT_DIR$/.idea/advent-of-code.iml" />
-      <module fileurl="file://$PROJECT_DIR$/2024/2024.iml" filepath="$PROJECT_DIR$/2024/2024.iml" />
     </modules>
   </component>
 </project>
