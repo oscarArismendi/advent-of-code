@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel>
+    <bytecodeTargetLevel target="1.6">
       <module name="untitled" target="21" />
       <module name="untitled_main" target="21" />
       <module name="untitled_test" target="21" />

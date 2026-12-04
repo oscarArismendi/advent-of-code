@@ -2,5 +2,5 @@
 .gradle/
 build/
 .kotlin/
-.idea/workspace.xml
-.idea/libraries/
+.idea/
+out/
