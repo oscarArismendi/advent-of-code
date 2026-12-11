@@ -47,7 +47,42 @@ fun firstPart(lines: List<String>): Int {
 //val sum: Int = numbers.reduce { acc, next -> acc + next }
 
 fun secondPart(lines: List<String>): Int {
-    return 0
+    var ans = 0
+    val request = lines[0]
+    val countOfEach = countOfLetters(request)
+    var currentPosition = 0
+    var targetPosition = 0
+    do {
+        if(countOfEach[targetPosition] == 0){
+            targetPosition--
+            if(targetPosition < 0){ targetPosition = 5}
+            continue
+        }
+        if(targetPosition == 0){
+            ans += countOfEach[targetPosition]*6
+        }else{
+            ans += calculateDistance(currentPosition, targetPosition)
+            ans += (countOfEach[targetPosition]-1)*6
+            currentPosition = targetPosition
+        }
+        
+
+        targetPosition--
+        if(targetPosition < 0){ targetPosition = 5}
+    }while(targetPosition != 0)
+    
+    return ans
+}
+
+fun countOfLetters(request: String): List<Int> {
+    return listOf(
+        request.count { it == 'r' },
+        request.count { it == 'o' },
+        request.count { it == 'y' },
+        request.count { it == 'g' },
+        request.count { it == 'b' },
+        request.count { it == 'v' },
+    )
 }
 
 fun calculateDistance(currentPosition: Int, targetPosition: Int): Int {
