@@ -1,8 +1,11 @@
 package day03
 
 import com.example.day03.countSquaresWithTopEdgeIn
+import com.example.day03.distance
 import com.example.day03.treeColumns
 import com.example.day03.firstPart
+import com.example.day03.secondPart
+import com.example.day03.treePositions
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -65,6 +68,54 @@ class SolutionTest03 {
         val lines = listOf("###", "###", "###")
         assertEquals(3, countSquaresWithTopEdgeIn( 0, lines))
     }
+    
+    @Test
+    fun `return all the position of the squares`() {
+        val lines = listOf("#..#", "#..#")
+        val expected = listOf(
+            0 to 0,
+            0 to 3,
+            1 to 0,
+            1 to 3,
+        )
+        assertEquals(expected, treePositions( lines))
+    }
+    
+    @Test
+    fun `return the distance between two trees`() {
+        /*
+        .#...
+        ....#
+         */
+        val firstPoint = Pair(0, 1)
+        val secondPoint = Pair(1, 4)
+        val expected = Pair(1,3)
+        assertEquals(expected, distance( firstPoint,secondPoint))
+    }
+
+    @ParameterizedTest(name = "{0} -> 1")
+    @MethodSource("singleRotatedSquares")
+    fun `part 2 counts a single square at any rotation once`(grid: List<String>) {
+        assertEquals(1, secondPart(grid))
+    }
+
+    @ParameterizedTest(name = "{1} squares")
+    @MethodSource("multiSquareGrids")
+    fun `part 2 counts every square on maps with several`(grid: List<String>, expected: Int) {
+        assertEquals(expected, secondPart(grid))
+    }
+
+
+    @Test
+    fun `We get the correct result for the real input in the second part`(){
+        //given
+        //when
+        val result = secondPart(inputLines)
+        //Then
+        val expectedResult = 2076
+        assertEquals(expectedResult, result)
+    }
+
 
     companion object {
         @JvmStatic
@@ -74,6 +125,76 @@ class SolutionTest03 {
             Arguments.of(listOf("#..#", "#..#"), 0),
             Arguments.of(listOf("##", "#."), 0),
             Arguments.of(listOf("#.#", "..."), 0),
+        )
+
+        @JvmStatic
+        fun multiSquareGrids() = listOf(
+            Arguments.of(
+                listOf(
+                    "#..#..#",
+                    ".......",
+                    ".......",
+                    "#..#..#",
+                    ".......",
+                    ".......",
+                    "#..#..#",
+                ), 6
+            ),
+            Arguments.of(
+                listOf(
+                    "..#....",
+                    "....#..",
+                    ".#....#",
+                    "...#...",
+                    "#....#.",
+                    "..#....",
+                    "....#..",
+                ), 6
+            ),
+            Arguments.of(
+                listOf(
+                    "#.###",
+                    ".##.#",
+                    "##.##",
+                    ".#.#.",
+                    ".##.#",
+                ), 5
+            ),
+            Arguments.of(List(7) { "#######" }, 196),
+        )
+
+        @JvmStatic
+        fun singleRotatedSquares() = listOf(
+            listOf(
+                "#...#",
+                ".....",
+                ".....",
+                ".....",
+                "#...#",
+            ),
+            listOf(
+                ".#...",
+                "....#",
+                ".....",
+                "#....",
+                "...#.",
+            ),
+            listOf(
+                "..#..",
+                ".....",
+                "#...#",
+                ".....",
+                "..#..",
+            ),
+            listOf(
+                "....#..",
+                ".......",
+                "#......",
+                ".......",
+                "......#",
+                ".......",
+                "..#....",
+            ),
         )
     }
 }

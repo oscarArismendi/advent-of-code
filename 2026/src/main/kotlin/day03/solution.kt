@@ -19,7 +19,7 @@ fun main() {
 
 fun firstPart(lines: List<String>): Int {
     return lines.indices.sumOf { row ->
-        countSquaresWithTopEdgeIn( row, lines)
+        countSquaresWithTopEdgeIn(row, lines)
     }
 }
 
@@ -40,12 +40,61 @@ internal fun countSquaresWithTopEdgeIn(
             }
         }
     }
+    // each square is found from exactly two of its edges
     return totalOfSquares
 }
 
 internal fun treeColumns(line: String) = line.indices.filter { line[it] == '#' }
+internal fun treePositions(lines: List<String>): List<Pair<Int, Int>> {
+    var row = 0
+    val positions = mutableListOf<Pair<Int, Int>>()
+    lines.forEach { line ->
+        val columns = treeColumns(line)
+        for (column in columns) {
+            positions.add(Pair(row, column))
+        }
+        row++
+    }
+    return positions
+}
+
+internal fun distance(current: Pair<Int, Int>, next: Pair<Int, Int>) = Pair(
+    next.first - current.first,
+    next.second - current.second
+)
 
 fun secondPart(lines: List<String>): Int {
-    
-    return 0
+    var totalSquares = 0
+    val trees = treePositions(lines)
+    for (i in 0..<trees.size - 1) {
+        for (j in i + 1..<trees.size) {
+            val left = trees[i]
+            val right = trees[j]
+            val (dr, dc) = distance(left, right)
+            val thirdPointRow = right.first + dc
+            val thirdPointColumn = right.second - dr
+            if (!isRowValid(thirdPointRow, lines) || !isColumnValid(thirdPointColumn, lines)) {
+                continue
+            }
+            val thirdCorner = lines[thirdPointRow][thirdPointColumn]
+            if (thirdCorner == '#') {
+                val fourthPointRow = thirdPointRow - dr
+                val fourthPointColumn = thirdPointColumn - dc
+                if (!isRowValid(fourthPointRow, lines) || !isColumnValid(fourthPointColumn, lines)) {
+                    continue
+                }
+                val fourthCorner = lines[fourthPointRow][fourthPointColumn]
+                if (fourthCorner == '#') {
+                    totalSquares++
+                }
+            }
+        }
+    }
+    return totalSquares / 2
 }
+
+private fun isColumnValid(thirdPointColumn: Int, lines: List<String>): Boolean =
+    (thirdPointColumn >= 0 && thirdPointColumn < lines[0].length)
+
+private fun isRowValid(thirdPointRow: Int, lines: List<String>): Boolean =
+    (thirdPointRow >= 0 && thirdPointRow < lines.size)
