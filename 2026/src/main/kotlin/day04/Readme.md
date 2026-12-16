@@ -27,3 +27,4 @@ option 3: we use the pointer
 
 ## Thought process part 2
 
+We probably just need to have it everything in one line and the part1 will still work

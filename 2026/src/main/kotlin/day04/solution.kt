@@ -92,6 +92,10 @@ private fun isEstimateValid(estimate: Int, line: String): Boolean {
 //    }
 
 fun secondPart(lines: List<String>): Int {
-    return 0
+    var fullLine = ""
+    lines.forEach { line ->
+        fullLine += line
+    }
+    return firstPart(listOf(fullLine))
 }
 
